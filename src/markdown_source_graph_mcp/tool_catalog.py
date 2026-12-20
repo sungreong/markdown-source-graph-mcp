@@ -16,10 +16,10 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "find_relevant_markdown_roots",
         "label": "관련 공간 찾기",
-        "purpose": "질문을 각 루트에 가볍게 검색해 적합한 워크스페이스 후보와 근거를 찾습니다.",
+        "purpose": "각 루트의 검색어 일치 건수를 비교해 적합한 워크스페이스 후보와 근거를 찾습니다.",
         "when": "질문이 어느 워크스페이스에 속하는지 불분명할 때",
         "parameters": ["query", "sample_results_per_root"],
-        "returns": "루트별 설명과 샘플 문서",
+        "returns": "제목 일치 수, 모든 검색어 일치 수, 전체 일치 수와 샘플 문서",
         "step": 2,
     },
     {
@@ -56,6 +56,15 @@ TOOLS: list[dict[str, Any]] = [
         "when": "관련 문서나 변경 영향 범위를 파악할 때",
         "parameters": ["root_id", "relative_path", "direction", "limit"],
         "returns": "outgoing과 incoming 문서 목록",
+        "step": 5,
+    },
+    {
+        "name": "search_markdown_relations",
+        "label": "위키 관계 검색",
+        "purpose": "위키의 ID, 이름, 별칭으로 분야와 문제 유형, 관련 표현을 찾습니다.",
+        "when": "관계 유형이나 방향을 지정해 연결된 항목을 찾을 때",
+        "parameters": ["root_id", "query", "relation", "direction", "limit"],
+        "returns": "일치한 노드, 관계 양쪽의 문서 경로와 전체 관계 수",
         "step": 5,
     },
     {

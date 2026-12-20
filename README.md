@@ -32,11 +32,16 @@ Markdown 원문과 `.mps/source-graph.sqlite`는 읽기 전용으로 마운트�
 | `find_relevant_markdown_roots` | 질문을 각 루트에 대입해 적합한 워크스페이스 후보와 근거 반환 |
 | `read_markdown` | 검색 결과의 Markdown을 지정한 줄 범위만 읽기 |
 | `get_markdown_links` | 문서의 링크와 backlink를 Source Graph에서 조회 |
+| `search_markdown_relations` | 위키 ID·이름·별칭과 관계 유형으로 연결된 문서 조회 |
 | `list_markdown_roots` | 연결된 워크스페이스와 인덱스 상태 확인 |
 | `get_source_graph_status` | Source Graph 종류, 문서 수, 캐시 최신성 확인 |
 | `refresh_markdown_root` | 현재 `.mps` 인덱스를 MCP 검색 캐시로 다시 가져오기 |
 
 검색할 때 Source Graph 파일이 바뀐 것이 감지되면 검색 캐시는 자동으로 갱신됩니다.
+
+`find_relevant_markdown_roots`는 모든 검색어가 제목에 있는 문서 수, 모든 검색어를 포함하는 문서 수,
+한 단어 이상 일치한 문서 수 순으로 비교합니다. 각 일치 건수를 해당 루트의 전체 문서 수의 제곱근으로 나눠 비교합니다. 반환값에는 원래 건수를 표시합니다. 동점이면 루트 ID 순입니다.
+`sample_results_per_root`는 예시 개수만 조절합니다. [관계 검색과 JSON 생성](docs/ontology.md)도 참고하세요.
 
 ## 전체 흐름
 
@@ -376,6 +381,11 @@ docker compose build
 ```text
 .
 ├─ src/markdown_source_graph_mcp/  # MCP 서버와 Source Graph 서비스
+│  ├─ service.py                   # 단일 루트의 문서 읽기와 기능 연결
+│  ├─ cache.py · indexer.py        # SQLite 캐시와 색인 갱신
+│  ├─ paths.py · search.py         # 문서 경로 검증과 전문 검색
+│  ├─ hub.py · routing.py          # 루트 선택과 병렬 검색
+│  └─ ontology.py                  # 위키 관계 조회와 JSON 내보내기
 ├─ tests/                          # SQLite 호환성과 경로 안전성 테스트
 ├─ docs/clients/                   # Codex, Claude Code, Gemini CLI 가이드
 ├─ docs/dashboard.md               # 상태 화면과 MCP 호출 감사 이력

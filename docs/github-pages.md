@@ -13,7 +13,7 @@ https://sungreong.github.io/markdown-source-graph-mcp/
 ## 제공하는 내용
 
 - 프로젝트 목적과 로컬 전용 보안 모델
-- MCP 도구 8개의 용도와 주요 파라미터
+- MCP 도구 9개의 용도와 주요 파라미터
 - Agent Docs 설치부터 Docker Compose 실행까지의 순서
 - Codex, Claude Code, Gemini CLI 등록 명령
 - Single, Hub, Named Multi-root 모드 비교

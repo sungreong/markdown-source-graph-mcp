@@ -45,3 +45,13 @@ markdownSourceGraphLocal의 list_markdown_roots 도구를 호출하고,
 [GETTING_STARTED.md](../../GETTING_STARTED.md)를 참고하세요.
 
 공식 참고 자료: [OpenAI Docs MCP 연결 예시](https://developers.openai.com/learn/docs-mcp)
+
+## 위키 관계 검색
+
+위키 메타데이터가 있는 루트에서 다음 요청을 사용합니다.
+
+```text
+list_markdown_roots로 루트 ID를 확인해 줘. korean-expression-guide에서
+search_markdown_relations를 query="enable", relation="has_issue"로 호출하고
+결과의 from.page를 read_markdown으로 읽어 적용 조건과 예외를 알려 줘.
+```

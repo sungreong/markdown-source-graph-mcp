@@ -9,9 +9,10 @@ description = "Read-only MCP server for Agent Docs for Markdown Source Graph ind
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
-dependencies = ["mcp>=1.29.0,<2"]
+dependencies = ["mcp>=1.29.0,<2", "PyYAML>=6.0.2,<7"]
 
 [project.scripts]
+markdown-ontology = "markdown_source_graph_mcp.ontology:main"
 markdown-source-graph-mcp = "markdown_source_graph_mcp.server:main"
 
 [tool.setuptools.packages.find]
@@ -20,3 +21,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+markdown_source_graph_mcp = ["web/*.html", "web/*.css", "web/*.js"]

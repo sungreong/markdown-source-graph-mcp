@@ -60,7 +60,7 @@ codex mcp get markdownSourceGraphMulti
 | 목적 | 도구 | 동작 |
 |---|---|---|
 | Hub 목록 | `list_markdown_roots` | ID, 설명, 경로, 문서 수, 인덱스 상태 표시 |
-| 질문에 맞는 곳 찾기 | `find_relevant_markdown_roots` | 모든 루트에서 소량 검색해 후보와 근거 반환 |
+| 질문에 맞는 곳 찾기 | `find_relevant_markdown_roots` | 제목 일치 수, 모든 검색어 일치 수, 전체 일치 수 순으로 후보 정렬 |
 | 원하는 한 곳 검색 | `search_markdown` | 지정한 `root_id`만 정밀 검색 |
 | 여러 곳 동시 검색 | `search_all_markdown` | 전체 또는 지정한 `root_ids`를 한 호출로 검색 |
 | 결과 원문 읽기 | `read_markdown` | 결과에 포함된 `root_id`와 상대 경로로 읽기 |
@@ -110,3 +110,8 @@ search_all_markdown의 root_ids를 ["ai-monitoring", "career-signal"]로 지정�
 codex mcp remove markdownSourceGraphMulti
 docker compose --env-file .env.multi -f docker-compose.multi.yml down
 ```
+
+추천 결과의 `title_match_count`, `all_terms_count`, `match_count`는 전체 색인 기준입니다.
+`sample_match_count`는 예시 개수입니다. 다중 검색과 후보 조사는 공유 작업자 최대 4개로 처리하며
+실패한 루트는 `errors`로 반환합니다. `search_all_markdown`은 요청한 루트 순서를 유지합니다.
+각 일치 건수를 해당 루트의 전체 문서 수의 제곱근으로 나눠 비교합니다. 반환값에는 원래 건수를 표시합니다.

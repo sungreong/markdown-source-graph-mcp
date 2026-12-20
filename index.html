@@ -77,7 +77,7 @@
 
     <section class="section tools-section" id="tools">
       <div class="section-heading split-heading">
-        <div><span class="kicker">8 MCP TOOLS</span><h2>에이전트가 사용하는 도구</h2></div>
+        <div><span class="kicker">9 MCP TOOLS</span><h2>에이전트가 사용하는 도구</h2></div>
         <p>목록 확인부터 검색, 읽기, 연결 관계 조사까지 하나의 안전한 흐름으로 제공합니다.</p>
       </div>
       <div class="flow" aria-label="권장 도구 호출 순서">
@@ -89,6 +89,7 @@
         <article><code>search_markdown</code><h3>선택 루트 검색</h3><p>하나의 워크스페이스에서 제목과 본문을 검색합니다.</p><span class="tag">root_id · query · limit</span></article>
         <article><code>search_all_markdown</code><h3>전체 동시 검색</h3><p>여러 루트 결과를 번갈아 배치해 특정 공간의 독점을 막습니다.</p><span class="tag">query · limit_per_root</span></article>
         <article><code>read_markdown</code><h3>문서 구간 읽기</h3><p>검색한 Markdown 파일에서 필요한 줄 범위만 안전하게 읽습니다.</p><span class="tag">relative_path · start_line</span></article>
+        <article><code>search_markdown_relations</code><h3>위키 관계 검색</h3><p>표현과 연결된 분야, 문제 유형, 관련 표현을 조회합니다.</p><span class="tag">root_id · query · relation · direction</span></article>
         <article><code>get_markdown_links</code><h3>링크와 Backlink</h3><p>문서가 참조하는 링크와 이 문서를 참조하는 문서를 함께 조회합니다.</p><span class="tag">root_id · relative_path</span></article>
         <article><code>get_source_graph_status</code><h3>인덱스 상태</h3><p>Source Graph 종류, 문서 수, 캐시 최신성과 오류를 확인합니다.</p><span class="tag">운영 점검</span></article>
         <article><code>refresh_markdown_root</code><h3>캐시 새로고침</h3><p>현재 Source Graph를 읽어 검색 캐시를 즉시 다시 만듭니다.</p><span class="tag">원문 수정 없음</span></article>

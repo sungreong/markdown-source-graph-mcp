@@ -226,3 +226,5 @@ docker compose down -v
 - [Named Multi-root 모드](docs/multi-root.md)
 - [Dashboard와 MCP 호출 이력](docs/dashboard.md)
 - [설치·사용 Prompt Pack](docs/prompt-pack.md)
+
+위키 메타데이터를 사용하는 경우 [관계 검색 설정](docs/ontology.md)과 [클라이언트 예시](examples/clients/relations.md)를 확인하세요.

@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import time
+from contextlib import closing
 from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,7 +33,11 @@ class AuditStore:
         except Exception as exc:
             self.record(tool, params, "error", time.perf_counter() - started, None, str(exc))
             raise
-        self.record(tool, params, "success", time.perf_counter() - started, self._result_meta(result), None)
+        errors = result.get("errors") if isinstance(result, dict) else None
+        # Multi-root responses can carry a failure even when the request itself succeeded.
+        status = "error" if errors else "success"
+        error = f"{len(errors)}개 워크스페이스 검색 실패" if errors else None
+        self.record(tool, params, status, time.perf_counter() - started, self._result_meta(result), error)
         return result
 
     def record(
@@ -46,7 +51,7 @@ class AuditStore:
     ) -> None:
         if not self.enabled:
             return
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
             conn.execute(
                 "INSERT INTO calls(called_at,tool,params_json,status,duration_ms,result_json,error) "
                 "VALUES (?,?,?,?,?,?,?)",
@@ -61,7 +66,7 @@ class AuditStore:
                 ),
             )
             conn.execute(
-                "DELETE FROM calls WHERE id NOT IN (SELECT id FROM calls ORDER BY id DESC LIMIT ?)",
+                "DELETE FROM calls WHERE id <= (SELECT id FROM calls ORDER BY id DESC LIMIT 1 OFFSET ?)",
                 (self.max_entries,),
             )
             conn.commit()
@@ -72,22 +77,30 @@ class AuditStore:
         page_size: int = 20,
         tool: str | None = None,
         query: str | None = None,
+        status: str | None = None,
     ) -> dict[str, Any]:
         if not self.enabled:
             return {"enabled": False, "calls": [], "summary": {"total_calls": 0}, "pagination": {}}
-        page = max(1, page)
+        page = max(1, min(self.max_entries, page))
         page_size = max(5, min(100, page_size))
         clauses: list[str] = []
         values: list[Any] = []
+        if status in {"success", "error"}:
+            clauses.append("status=?")
+            values.append(status)
         if tool:
             clauses.append("tool=?")
             values.append(tool)
         if query:
-            clauses.append("(tool LIKE ? OR params_json LIKE ? OR result_json LIKE ? OR error LIKE ?)")
-            term = f"%{query}%"
+            clauses.append(
+                "(tool LIKE ? ESCAPE '!' OR params_json LIKE ? ESCAPE '!' "
+                "OR result_json LIKE ? ESCAPE '!' OR error LIKE ? ESCAPE '!')"
+            )
+            term = self._like_pattern(query)
             values.extend([term, term, term, term])
         where = " WHERE " + " AND ".join(clauses) if clauses else ""
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN")
             total = int(conn.execute(f"SELECT count(*) FROM calls{where}", values).fetchone()[0])
             page = min(page, max(1, (total + page_size - 1) // page_size))
             offset = (page - 1) * page_size
@@ -114,21 +127,27 @@ class AuditStore:
     def patterns_data(self, page: int = 1, page_size: int = 12, query: str | None = None) -> dict[str, Any]:
         if not self.enabled:
             return {"enabled": False, "patterns": [], "pagination": {}}
-        page = max(1, page)
+        page = max(1, min(self.max_entries, page))
         page_size = max(4, min(100, page_size))
-        where = " WHERE tool LIKE ? OR params_json LIKE ?" if query else ""
-        values: tuple[Any, ...] = (f"%{query}%", f"%{query}%") if query else ()
-        grouped = f"SELECT tool,params_json FROM calls{where} GROUP BY tool,params_json"
-        with self._connect() as conn:
-            total = int(conn.execute(f"SELECT count(*) FROM ({grouped})", values).fetchone()[0])
-            page = min(page, max(1, (total + page_size - 1) // page_size))
-            offset = (page - 1) * page_size
-            rows = conn.execute(
-                f"SELECT tool,params_json,count(*) AS uses,round(avg(duration_ms),2) AS average_duration_ms,"
-                f"max(called_at) AS last_used_at FROM calls{where} GROUP BY tool,params_json "
-                "ORDER BY uses DESC,last_used_at DESC LIMIT ? OFFSET ?",
-                (*values, page_size, offset),
-            ).fetchall()
+        where = " WHERE tool LIKE ? ESCAPE '!' OR params_json LIKE ? ESCAPE '!'" if query else ""
+        values: tuple[Any, ...] = (self._like_pattern(query),) * 2 if query else ()
+        sql = (
+            "SELECT tool,params_json,count(*) AS uses,round(avg(duration_ms),2) AS average_duration_ms,"
+            f"max(called_at) AS last_used_at,count(*) OVER () AS total FROM calls{where} "
+            "GROUP BY tool,params_json ORDER BY uses DESC,last_used_at DESC,tool,params_json LIMIT ? OFFSET ?"
+        )
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN")
+            rows = conn.execute(sql, (*values, page_size, (page - 1) * page_size)).fetchall()
+            if not rows and page > 1:
+                # Only expired bookmarks need an extra count to locate the new last page.
+                total = conn.execute(
+                    f"SELECT count(*) FROM (SELECT 1 FROM calls{where} GROUP BY tool,params_json)", values
+                ).fetchone()[0]
+                page = self._pagination(page, page_size, total)["page"]
+                if total:
+                    rows = conn.execute(sql, (*values, page_size, (page - 1) * page_size)).fetchall()
+            total = rows[0]["total"] if rows else 0
         return {
             "enabled": True,
             "patterns": [
@@ -144,9 +163,13 @@ class AuditStore:
             "pagination": self._pagination(page, page_size, total),
         }
 
+    @staticmethod
+    def _like_pattern(query: str) -> str:
+        return "%" + query.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
+
     def _initialize(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as conn:
+        with closing(self._connect()) as conn:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.execute(
                 "CREATE TABLE IF NOT EXISTS calls("

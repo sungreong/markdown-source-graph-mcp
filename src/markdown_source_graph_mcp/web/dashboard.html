@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Markdown Knowledge Hub</title>
+  <style>/* dashboard.css */</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-overview" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"/></symbol>
+  <symbol id="i-workspaces" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+  <symbol id="i-patterns" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-6"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="i-prompts" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 1-2ZM7 8h10M7 13h6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 16-1l1 2M3 14l1 2a8.5 8.5 0 0 0 16-1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM13 3v6h6M9 13h6m-6 4h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><path d="M3 4h18v6H3zM3 14h18v6H3zM7 7h1m-1 10h1"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+  <symbol id="i-wiki" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 11l7-5M8 13l7 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+</svg>
+<a href="#main" class="skip">본문으로 건너뛰기</a>
+<aside>
+  <a class="brand" href="?tab=overview" data-tab="overview"><i><svg aria-hidden="true"><use href="#i-layers"/></svg></i><span>Markdown<small>Knowledge Hub</small></span></a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <nav id="nav" aria-label="대시보드 메뉴">
+    <small>탐색</small>
+    <a href="?tab=overview" data-tab="overview"><svg aria-hidden="true"><use href="#i-overview"/></svg>한눈에 보기</a>
+    <a href="?tab=search" data-tab="search"><svg aria-hidden="true"><use href="#i-search"/></svg>지식 검색</a>
+    <a href="?tab=wiki" data-tab="wiki"><svg aria-hidden="true"><use href="#i-wiki"/></svg>위키 탐색</a>
+    <a href="?tab=workspaces" data-tab="workspaces"><svg aria-hidden="true"><use href="#i-workspaces"/></svg>워크스페이스</a>
+    <small>모니터링</small>
+    <a href="?tab=activity" data-tab="activity"><svg aria-hidden="true"><use href="#i-activity"/></svg>사용 이력</a>
+    <a href="?tab=patterns" data-tab="patterns"><svg aria-hidden="true"><use href="#i-patterns"/></svg>질문 패턴</a>
+    <small>사용 가이드</small>
+    <a href="?tab=tools" data-tab="tools"><svg aria-hidden="true"><use href="#i-tools"/></svg>도구 안내</a>
+    <a href="?tab=prompts" data-tab="prompts"><svg aria-hidden="true"><use href="#i-prompts"/></svg>프롬프트</a>
+  </nav>
+  <div class="endpoint"><svg aria-hidden="true"><use href="#i-server"/></svg><div><b>로컬 MCP 서버</b><small id="mode">읽기 전용</small></div><button data-copy="endpoint" title="MCP 주소 복사" aria-label="MCP 주소 복사"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+</aside>
+<main id="main">
+  <header>
+    <div class="crumb">대시보드 <span>/</span> <b id="current"></b></div>
+    <div class="sync">
+      <span id="health" role="status">연결 확인 중</span>
+      <time id="updated"></time>
+      <button id="auto" aria-label="자동 갱신 일시정지" title="자동 갱신 일시정지"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <button id="refresh"><svg aria-hidden="true"><use href="#i-refresh"/></svg>새로고침</button>
+    </div>
+  </header>
+  <div class="container">
+    <div id="alert" role="alert" hidden></div>
+    <div id="failure" role="alert" hidden></div>
+    <section id="overview">
+      <div class="hero">
+        <svg class="network" viewBox="0 0 530 240" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".3"/></pattern>
+            <radialGradient id="glow"><stop stop-color="#b8aaff"/><stop offset="1" stop-color="#b8aaff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path fill="url(#dots)" d="M0 0h530v240H0z"/>
+          <circle cx="334" cy="119" r="147" fill="url(#glow)"/>
+          <g fill="none" stroke="#d7ceff" opacity=".64">
+            <circle cx="334" cy="119" r="87" stroke-dasharray="4 5"/>
+            <circle cx="334" cy="119" r="140"/>
+            <path d="M86 95H170Q192 95 192 72V66Q192 48 213 48H240L334 119 442 57H530M170 204L228 146 334 119 434 184H530M334 119V0M334 119 285 240M442 57 434 184M228 146 240 48"/>
+          </g>
+          <g fill="#eeeaff"><circle cx="170" cy="204" r="4"/><circle cx="334" cy="32" r="4"/><circle cx="302" cy="200" r="4"/><circle cx="474" cy="119" r="5"/><circle cx="192" cy="71" r="4"/></g>
+          <g transform="translate(301 86)"><rect width="66" height="66" rx="17.16" fill="white" stroke="#ffffffaa"/><use href="#i-layers" x="15.84" y="15.84" width="34.32" height="34.32" stroke="#6047d9" fill="none" stroke-width="1.7"/></g>
+          <g transform="translate(222 30)"><rect width="36" height="36" rx="9.36" fill="#775fea" stroke="#ffffffaa"/><use href="#i-file" x="8.64" y="8.64" width="18.72" height="18.72" stroke="white" fill="none" stroke-width="1.7"/></g>
+          <g transform="translate(421 36)"><rect width="42" height="42" rx="10.92" fill="#775fea" stroke="#ffffffaa"/><use href="#i-workspaces" x="10.08" y="10.08" width="21.84" height="21.84" stroke="white" fill="none" stroke-width="1.7"/></g>
+          <g transform="translate(416 166)"><rect width="36" height="36" rx="9.36" fill="#775fea" stroke="#ffffffaa"/><use href="#i-tools" x="8.64" y="8.64" width="18.72" height="18.72" stroke="white" fill="none" stroke-width="1.7"/></g>
+          <g transform="translate(208 126)"><rect width="40" height="40" rx="10.4" fill="#775fea" stroke="#ffffffaa"/><use href="#i-file" x="9.6" y="9.6" width="20.8" height="20.8" stroke="white" fill="none" stroke-width="1.7"/></g>
+        </svg>
+        <p>검색 가능한 문서</p>
+        <h1><span id="docs">—</span> <small>개</small></h1>
+        <div id="quick-search">
+          <form id="search-form" role="search">
+            <label><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" required aria-label="지식 검색" placeholder="문서 제목이나 내용을 검색하세요"><kbd>/</kbd></label>
+            <select id="root" aria-label="검색할 워크스페이스"><option value="">모든 워크스페이스</option></select>
+            <select id="sort" aria-label="결과 정렬"><option value="relevance">관련도순</option><option value="recent">최신순</option></select>
+            <button class="primary" type="submit">검색 <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </form>
+        </div>
+        <a class="hero-link" data-tab="wiki" href="?tab=wiki"><svg aria-hidden="true"><use href="#i-wiki"/></svg>위키 관계 둘러보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="stats">
+        <article><div><svg aria-hidden="true"><use href="#i-workspaces"/></svg>연결된 공간</div><strong id="roots">—</strong><small id="roots-sub"></small></article>
+        <article><div><svg aria-hidden="true"><use href="#i-layers"/></svg>최신 캐시 문서</div><strong id="cached">—</strong><small id="cached-sub"></small></article>
+        <article><div><svg aria-hidden="true"><use href="#i-activity"/></svg>도구 호출</div><strong id="calls">—</strong><small id="calls-sub"></small></article>
+        <article><div><svg aria-hidden="true"><use href="#i-clock"/></svg>평균 응답 시간</div><strong id="latency">—</strong><small id="latency-sub"></small></article>
+      </div>
+      <div class="split">
+        <article><h2>워크스페이스 <a href="?tab=workspaces" data-tab="workspaces">전체 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h2><div id="spaces"></div></article>
+        <article><h2>최근 사용 이력 <a href="?tab=activity" data-tab="activity">전체 보기 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></h2><div id="recent"></div></article>
+      </div>
+    </section>
+    <section id="search" hidden>
+      <h1>지식 검색</h1>
+      <div id="full-search"></div>
+      <div id="search-error" role="alert" hidden></div>
+      <div id="results" aria-live="polite"></div>
+      <div id="search-pager" class="pager"></div>
+    </section>
+    <section id="wiki" hidden>
+      <h1>위키 탐색</h1>
+      <p id="wiki-status" role="status"></p>
+      <div id="wiki-body" hidden>
+        <div class="wiki-controls">
+          <input id="wiki-query" type="search" aria-label="위키 항목 검색" placeholder="표현, 별칭, ID 검색">
+          <select id="wiki-type" aria-label="항목 유형"><option value="">모든 유형</option><option value="Expression">표현</option><option value="Domain">분야</option><option value="Issue">문제 유형</option></select>
+          <select id="wiki-root" aria-label="위키 선택"></select>
+        </div>
+        <div class="wiki-columns">
+          <article><h2 id="wiki-count" aria-live="polite"></h2><div id="wiki-items"></div></article>
+          <article id="wiki-detail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+    <section id="workspaces" hidden>
+      <h1>워크스페이스</h1>
+      <input id="space-query" type="search" placeholder="이름, 경로, 설명 검색" aria-label="워크스페이스 필터">
+      <div class="grid" id="space-list"></div>
+    </section>
+    <section id="activity" hidden>
+      <h1>사용 이력</h1>
+      <div class="filters">
+        <input id="activity-query" type="search" placeholder="검색어 또는 파일 경로" aria-label="사용 이력 검색">
+        <select id="tool" aria-label="도구 필터"><option value="">모든 도구</option></select>
+        <select id="status" aria-label="실행 결과"><option value="">모든 결과</option><option value="success">성공</option><option value="error">실패</option></select>
+      </div>
+      <div id="logs"></div><div id="activity-pager" class="pager"></div>
+    </section>
+    <section id="patterns" hidden>
+      <h1>질문 패턴</h1>
+      <input id="patterns-query" type="search" placeholder="도구 이름 또는 검색어" aria-label="패턴 검색">
+      <div class="grid" id="pattern-list"></div><div id="patterns-pager" class="pager"></div>
+    </section>
+    <section id="tools" hidden>
+      <h1>MCP 도구 안내</h1>
+      <p>워크스페이스 확인 → 검색 범위 선택 → 문서 검색 → 원문 읽기 → 링크 확인</p>
+      <div class="grid" id="tool-list"></div>
+    </section>
+    <section id="prompts" hidden>
+      <h1>바로 쓰는 프롬프트</h1>
+      <div class="filters">
+        <input id="prompt-query" type="search" placeholder="제목이나 내용으로 검색" aria-label="프롬프트 검색">
+        <select id="category" aria-label="프롬프트 분류"><option value="">전체 분류</option></select>
+      </div>
+      <div id="prompt-list" class="grid"></div>
+    </section>
+    <footer><span id="interval">10초마다 자동 갱신</span><a href="./healthz">서버 상태 JSON ↗</a></footer>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>/* dashboard.js */</script>
+</body>
+</html>

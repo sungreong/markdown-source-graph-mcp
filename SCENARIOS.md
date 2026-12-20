@@ -199,3 +199,11 @@ Invoke-RestMethod "http://127.0.0.1:18812/api/activity?limit=10"
 - Parameter Patterns: 검색어 `지원 우선순위`, `root_id=career-signal`, `limit=2` 조합 사용 횟수 2
 - 감사 API: `enabled=true`, 오류 0건
 - Markdown 본문과 검색 결과 전문은 감사 DB에 저장하지 않음
+
+## 시나리오 H. 루트 추천과 위키 관계 검증
+
+1. 같은 검색어로 `find_relevant_markdown_roots`의 표본 수를 1과 5로 바꾸고 순위가 같은지 확인합니다.
+2. 한국어 사전에서 `search_markdown_relations`에 `query="expr-enable"`, `relation="has_issue"`를 지정합니다.
+3. 번역투와 명사화, 의미 변경 두 유형이 나오는지 확인합니다.
+4. `query="issue-nominalization"`, `direction="incoming"`으로 역조회해 원래 표현을 확인합니다.
+5. [JSON 검사](docs/ontology.md)를 실행해 문서와 스냅샷을 비교합니다.
